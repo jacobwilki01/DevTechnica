@@ -1,0 +1,11 @@
+{
+  "name": "Bronze",
+  "color": "#E0964A",
+  "forms": ["ingot", "dust", "plate"],
+  "composition": {
+    "components": [
+      { "material": "cjwilktest:copper", "count": 3 },
+      { "material": "cjwilktest:tin", "count": 1 }
+    ]
+  }
+}

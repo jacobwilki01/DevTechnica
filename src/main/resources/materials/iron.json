@@ -1,0 +1,6 @@
+{
+  "name": "Iron",
+  "color": "#D8D4D0",
+  "forms": ["dust", "plate"],
+  "existing": { "ingot": "minecraft:iron_ingot" }
+}

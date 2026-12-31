@@ -1,0 +1,6 @@
+{
+  "name": "Gold",
+  "color": "#FFE14D",
+  "forms": ["dust", "plate"],
+  "existing": { "ingot": "minecraft:gold_ingot" }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Tin",
+  "color": "#BCD3E6",
+  "forms": ["ingot", "dust", "plate"]
+}

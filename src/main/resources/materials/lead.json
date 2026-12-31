@@ -1,0 +1,5 @@
+{
+  "name": "Lead",
+  "color": "#716C94",
+  "forms": ["ingot", "dust", "plate"]
+}
