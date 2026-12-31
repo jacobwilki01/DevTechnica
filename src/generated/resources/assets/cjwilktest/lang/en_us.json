@@ -1,21 +1,3 @@
 {
-  "item.cjwilktest.bronze_dust": "Bronze Dust",
-  "item.cjwilktest.bronze_ingot": "Bronze Ingot",
-  "item.cjwilktest.bronze_plate": "Bronze Plate",
-  "item.cjwilktest.copper_dust": "Copper Dust",
-  "item.cjwilktest.copper_plate": "Copper Plate",
-  "item.cjwilktest.gold_dust": "Gold Dust",
-  "item.cjwilktest.gold_plate": "Gold Plate",
-  "item.cjwilktest.iron_dust": "Iron Dust",
-  "item.cjwilktest.iron_plate": "Iron Plate",
-  "item.cjwilktest.lead_dust": "Lead Dust",
-  "item.cjwilktest.lead_ingot": "Lead Ingot",
-  "item.cjwilktest.lead_plate": "Lead Plate",
-  "item.cjwilktest.silver_dust": "Silver Dust",
-  "item.cjwilktest.silver_ingot": "Silver Ingot",
-  "item.cjwilktest.silver_plate": "Silver Plate",
-  "item.cjwilktest.tin_dust": "Tin Dust",
-  "item.cjwilktest.tin_ingot": "Tin Ingot",
-  "item.cjwilktest.tin_plate": "Tin Plate",
   "itemGroup.cjwilktest.tab.materials": "Test Mod: Materials"
 }

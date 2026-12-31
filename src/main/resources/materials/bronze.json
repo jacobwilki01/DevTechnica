@@ -1,7 +1,7 @@
 {
   "name": "Bronze",
   "color": "#E0964A",
-  "forms": ["ingot", "dust", "plate"],
+  "forms": ["ingot", "dust", "plate", "gear", "rod", "nugget"],
   "composition": {
     "components": [
       { "material": "cjwilktest:copper", "count": 3 },

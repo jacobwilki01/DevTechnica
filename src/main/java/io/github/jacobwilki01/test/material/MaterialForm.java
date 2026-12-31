@@ -14,8 +14,11 @@ import java.util.Locale;
 
 public enum MaterialForm implements StringRepresentable {
     DUST("%s Dust", "dusts"),
+    GEAR("%s Gear", "gears"),
     INGOT("%s Ingot", "ingots"),
-    PLATE("%s Plate", "plates");
+    NUGGET("%s Nugget", "nuggets"),
+    PLATE("%s Plate", "plates"),
+    ROD("%s Rod", "rods");
 
     public static final Codec<MaterialForm> CODEC = StringRepresentable.fromEnum(MaterialForm::values);
 

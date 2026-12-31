@@ -1,6 +1,9 @@
 {
   "name": "Copper",
   "color": "#FF8F63",
-  "forms": ["dust", "plate"],
-  "existing": { "ingot": "minecraft:copper_ingot" }
+  "forms": ["dust", "plate", "gear", "rod"],
+  "existing": {
+    "ingot": "minecraft:copper_ingot",
+    "nugget": "minecraft:copper_nugget"
+  }
 }

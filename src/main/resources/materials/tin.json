@@ -1,5 +1,5 @@
 {
   "name": "Tin",
   "color": "#BCD3E6",
-  "forms": ["ingot", "dust", "plate"]
+  "forms": ["ingot", "dust", "plate", "gear", "rod", "nugget"]
 }

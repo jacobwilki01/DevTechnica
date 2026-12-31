@@ -9,7 +9,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.data.loading.DatagenModLoader;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
@@ -56,7 +58,10 @@ public class MaterialFactory {
     private MaterialFactory() {}
 
     public static void init(IEventBus bus, ModContainer container) {
-        load(container).forEach(MaterialFactory::register);
+        container.registerConfig(ModConfig.Type.STARTUP, MaterialConfig.SPEC);
+
+        List<? extends String> sources = DatagenModLoader.isRunningDataGen() ? List.of() : MaterialConfig.SOURCES.get();
+        MaterialLoader.loadAll(container, sources).forEach(MaterialFactory::register);
 
         ITEMS.register(bus);
         MATERIALS.register(bus);

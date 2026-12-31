@@ -1,5 +1,5 @@
 {
   "name": "Silver",
   "color": "#EEF6FF",
-  "forms": ["ingot", "dust", "plate"]
+  "forms": ["ingot", "dust", "plate", "gear", "rod", "nugget"]
 }

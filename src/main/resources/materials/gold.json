@@ -1,6 +1,9 @@
 {
   "name": "Gold",
   "color": "#FFE14D",
-  "forms": ["dust", "plate"],
-  "existing": { "ingot": "minecraft:gold_ingot" }
+  "forms": ["dust", "plate", "gear", "rod"],
+  "existing": {
+    "ingot": "minecraft:gold_ingot",
+    "nugget": "minecraft:gold_nugget"
+  }
 }
