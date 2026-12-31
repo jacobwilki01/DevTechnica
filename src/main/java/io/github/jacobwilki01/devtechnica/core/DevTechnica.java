@@ -11,10 +11,10 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 
 @Mod(ModConstants.MOD_ID)
-public class CoreMod {
+public class DevTechnica {
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public CoreMod(IEventBus modEventBus, ModContainer modContainer) {
+    public DevTechnica(IEventBus modEventBus, ModContainer modContainer) {
         // Build materials first.
         MaterialFactory.init(modEventBus, modContainer);
 
