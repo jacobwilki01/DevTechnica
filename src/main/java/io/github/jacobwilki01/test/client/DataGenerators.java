@@ -12,6 +12,5 @@ public class DataGenerators {
     public static void gatherData(GatherDataEvent.Client event) {
         event.addProvider(MaterialModelProvider::new);
         event.addProvider(MaterialNameProvider::new);
-        event.addProvider(MaterialTagProvider::new);
     }
 }

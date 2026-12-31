@@ -7,18 +7,18 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.data.loading.DatagenModLoader;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegistryBuilder;
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
@@ -49,12 +49,6 @@ public class MaterialFactory {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ModConstants.MOD_ID);
     private static final DeferredRegister<Material> MATERIALS = DeferredRegister.create(KEY, ModConstants.MOD_ID);
 
-    /* ===================================
-     * Utilities
-     * ===================================
-     */
-    private static final Logger LOGGER = LoggerFactory.getLogger(MaterialFactory.class);
-
     private MaterialFactory() {}
 
     public static void init(IEventBus bus, ModContainer container) {
@@ -66,8 +60,11 @@ public class MaterialFactory {
         ITEMS.register(bus);
         MATERIALS.register(bus);
 
-        CreativeTabFactory.registerTab(MATERIALS_TAB, () -> new ItemStack(PARTS.getFirst().item().get()), ITEMS.getEntries());
+        CreativeTabFactory.registerTab(MATERIALS_TAB,
+                () -> !PARTS.isEmpty() ? new ItemStack(PARTS.getFirst().item().get()) : new ItemStack(Items.STICK),
+                ITEMS.getEntries());
 
+        bus.addListener(AddPackFindersEvent.class, MaterialPack::addPack);
         bus.addListener(NewRegistryEvent.class, event -> event.register(REGISTRY));
         bus.addListener(FMLCommonSetupEvent.class, _ -> validate());
     }
@@ -90,22 +87,6 @@ public class MaterialFactory {
 
             PARTS.add(new Part(id, material, form, DeferredItem.createItem(key), false));
         });
-    }
-
-    private static Map<String, Material> load(ModContainer container) {
-        Map<String, Material> materials = new TreeMap<>();
-
-        container.getModInfo().getOwningFile().getFile().getContents()
-                .visitContent(MATERIALS_FOLDER, (path, resource) -> {
-                    if (!path.endsWith(EXTENSION))
-                        return;
-
-                    String id = path.substring(MATERIALS_FOLDER.length() + 1, path.length() - EXTENSION.length());
-                    materials.put(id, Material.parse(path, resource));
-                });
-        LOGGER.info("Loaded {} materials: {}", materials.size(), materials.keySet());
-
-        return materials;
     }
 
     private static void validate() {

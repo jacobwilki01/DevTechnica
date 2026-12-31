@@ -23,9 +23,5 @@ public class MaterialModelProvider extends ModelProvider {
             ModelTemplates.FLAT_ITEM.create(form.model(), TextureMapping.layer0(new Material(form.model())),
                     itemModels.modelOutput);
         }
-        for (MaterialFactory.Part part : MaterialFactory.PARTS.stream().filter(MaterialFactory.Part::generated).toList()) {
-            itemModels.itemModelOutput.accept(part.item().get(), ItemModelUtils.tintedModel(
-                    part.form().model(), ItemModelUtils.constantTint(part.material().color())));
-        }
     }
 }

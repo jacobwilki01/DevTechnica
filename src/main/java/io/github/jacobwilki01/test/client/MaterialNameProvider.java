@@ -12,10 +12,6 @@ public class MaterialNameProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        for (MaterialFactory.Part part : MaterialFactory.PARTS.stream().filter(MaterialFactory.Part::generated).toList()) {
-            addItem(part.item(), part.form().getNamePattern().formatted(part.material().name()));
-        }
-
         add(CreativeTabFactory.titleKey(MaterialFactory.MATERIALS_TAB), "Test Mod: Materials");
     }
 }
