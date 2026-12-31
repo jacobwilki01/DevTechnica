@@ -82,6 +82,12 @@ public class MaterialPack extends EmptyPackResources {
         Map<Identifier, JsonElement> files = new TreeMap<>();
         JsonObject names = new JsonObject();
 
+        // Add form models
+        for (MaterialForm form : MaterialFactory.FORMS.values()) {
+            files.put(form.model().withPath(path -> "models/" + path + ".json"), formModel(form));
+        }
+
+        // Add item definitions and names
         for (MaterialFactory.Part part : MaterialFactory.PARTS) {
             if (!part.generated()) {
                 continue;
@@ -89,11 +95,22 @@ public class MaterialPack extends EmptyPackResources {
 
             Identifier item = part.item().getId();
             files.put(item.withPath(path -> "items/" + path + ".json"), itemDefinition(part));
-            names.addProperty(item.toLanguageKey("item"), part.form().getNamePattern().formatted(part.material().name()));
+            names.addProperty(item.toLanguageKey("item"), part.form().displayName(part.material()));
         }
 
         files.put(Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, "lang/en_us.json"), names);
         return files;
+    }
+
+    private static JsonObject formModel(MaterialForm form) {
+        JsonObject textures = new JsonObject();
+        textures.addProperty("layer0", form.texture().toString());
+
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:item/generated");
+        root.add("textures", textures);
+
+        return root;
     }
 
     private static JsonObject itemDefinition(MaterialFactory.Part part) {

@@ -36,6 +36,7 @@ public class MaterialFactory {
      */
     public static final String MATERIALS_TAB = "materials";
     public static final String MATERIALS_FOLDER = "materials";
+    public static final String FORMS_FOLDER = "forms";
     public static final String EXTENSION = ".json";
 
     /* ===================================
@@ -45,6 +46,7 @@ public class MaterialFactory {
     public static final ResourceKey<Registry<Material>> KEY =
             ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, "material"));
     public static final Registry<Material> REGISTRY = new RegistryBuilder<>(KEY).sync(true).create();
+    public static final Map<String, MaterialForm> FORMS = new TreeMap<>();
     public static final List<Part> PARTS = new ArrayList<>();
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ModConstants.MOD_ID);
     private static final DeferredRegister<Material> MATERIALS = DeferredRegister.create(KEY, ModConstants.MOD_ID);
@@ -55,7 +57,11 @@ public class MaterialFactory {
         container.registerConfig(ModConfig.Type.STARTUP, MaterialConfig.SPEC);
 
         List<? extends String> sources = DatagenModLoader.isRunningDataGen() ? List.of() : MaterialConfig.SOURCES.get();
-        MaterialLoader.loadAll(container, sources).forEach(MaterialFactory::register);
+
+        // Load forms first, since materials refer to them
+        FORMS.putAll(MaterialLoader.loadAll(container, sources, FORMS_FOLDER, MaterialForm::fileCodec));
+        MaterialLoader.loadAll(container, sources, MATERIALS_FOLDER, _ -> Material.CODEC)
+                .forEach(MaterialFactory::register);
 
         ITEMS.register(bus);
         MATERIALS.register(bus);
@@ -75,14 +81,14 @@ public class MaterialFactory {
 
         // Register item parts
         for (MaterialForm form : material.forms()) {
-            var item = ITEMS.registerItem(id + "_" + form.getSerializedName(), Item::new);
+            var item = ITEMS.registerItem(id + "_" + form.id(), Item::new);
             PARTS.add(new Part(id, material, form, item, true));
         }
 
         // Register existing parts
         material.existing().forEach((form, key) -> {
             if (material.forms().contains(form)) {
-                throw new IllegalStateException(id + " lists " + form.getSerializedName() + " in both forms and existing");
+                throw new IllegalStateException(id + " lists " + form.id() + " in both forms and existing");
             }
 
             PARTS.add(new Part(id, material, form, DeferredItem.createItem(key), false));

@@ -149,10 +149,15 @@ Entry format:
   - `JarContents.ofPath(Path)` opens a folder or a zip/jar and throws if it is missing (source, loader 13.0.5).
   - A client missing entries that the server has is disconnected; entries missing from a local save are deleted on the next save (source, `RegistryManager#applySnapshot`).
   - `runData` output only covers the mod's own materials. External ones need models, names, and tags at runtime.
-  - Recommendation: `MaterialConfig` (spec) and `MaterialLoader` (all reading); later sources replace earlier ones by ID; bad or missing sources stop the game; skip external sources during datagen (`DatagenModLoader.isRunningDataGen()`). To make the defaults configurable: `built-in` is an entry in the source list, plus a `disabled_materials` list. An override replaces the whole material, with no merging. Forms are still a Java enum, so moving them to JSON is the next gap. Step 2 (sample given, not in the project yet): `MaterialPack` extends NeoForge's `EmptyPackResources` and is added through `AddPackFindersEvent` on the mod bus. It serves item definitions, `en_us` names, and tags from `PARTS`.
+  - Recommendation: `MaterialConfig` (spec) and `MaterialLoader` (all reading); later sources replace earlier ones by ID; bad or missing sources stop the game; skip external sources during datagen (`DatagenModLoader.isRunningDataGen()`). To make the defaults configurable: `built-in` is an entry in the source list, plus a `disabled_materials` list. An override replaces the whole material, with no merging. Forms are moving to JSON, see the next entry. Step 2 (in the code; the log of 2026-12-31 12:45 shows both packs loading in game): `MaterialPack` extends NeoForge's `EmptyPackResources` and is added through `AddPackFindersEvent` on the mod bus. It serves item definitions, `en_us` names, and tags from `PARTS`.
   - Owner's decisions: the runtime pack covers every material, and external sources can replace built-in ones.
   - The pack is required and at `Pack.Position.BOTTOM`, so user packs can override it (source, `PackRepository#rebuildSelected`). Datagen should load no materials and make only the form models and the tab title.
-- Open questions: Should forms move to JSON before step 2? Are molten fluids placeable in the world?
+- Configurable forms (2026-12-31, in the code, not yet run in game; replaces the enum described under Forms). The assistant applied these edits at the owner's request, as a one-off exception to section 1:
+  - Owner's decision: forms become configurable.
+  - Recommendation: `MaterialForm` is a record, not an interface, because forms differ only in data. It has two codecs: `fileCodec(id)` reads a form file (`name`, `tag`, optional `texture`), and `CODEC` looks up an ID in `MaterialFactory.FORMS`. Forms must load before materials.
+  - Each source has a `materials` folder and a `forms` folder, so the default source is `cjwilktest`. `MaterialLoader` is generic. `MaterialPack` also builds the form models, so `MaterialModelProvider` and its generated models were deleted. Built-in forms are in `src/main/resources/forms`.
+  - Textures for new forms must come from a resource pack for now.
+- Open questions: Should sources be able to supply textures themselves? Are molten fluids placeable in the world?
 
 ### Documentation coverage for this version
 - Updated: 2026-12-30, Minecraft 26.4.1 / NeoForge 26.4.1.7-beta

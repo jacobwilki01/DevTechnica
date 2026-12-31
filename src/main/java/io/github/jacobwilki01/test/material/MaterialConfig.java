@@ -6,7 +6,7 @@ import java.util.List;
 
 public class MaterialConfig {
     public static final String BUILT_IN = "built-in";
-    public static final String DEFAULT_SOURCE = "cjwilktest/materials";
+    public static final String DEFAULT_SOURCE = "cjwilktest";
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> SOURCES;
@@ -15,7 +15,8 @@ public class MaterialConfig {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
         SOURCES = builder
-                .comment("Additional places to load JSON materials from: folders, or .zip/.jr files.")
+                .comment("Places to load materials and forms from: folders, or .zip/.jar files.",
+                        "Each one can have a materials folder and a forms folder.")
                 .gameRestart()
                 .defineListAllowEmpty("material_sources", List.of(BUILT_IN, DEFAULT_SOURCE), () -> "",
                         value -> value instanceof String path && !path.isBlank());

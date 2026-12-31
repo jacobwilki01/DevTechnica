@@ -1,7 +1,6 @@
 package io.github.jacobwilki01.test.tab;
 
 import io.github.jacobwilki01.test.ModConstants;
-import io.github.jacobwilki01.test.material.MaterialFactory;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
