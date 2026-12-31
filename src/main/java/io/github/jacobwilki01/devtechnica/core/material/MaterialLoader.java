@@ -1,4 +1,4 @@
-package io.github.jacobwilki01.test.material;
+package io.github.jacobwilki01.devtechnica.core.material;
 
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;

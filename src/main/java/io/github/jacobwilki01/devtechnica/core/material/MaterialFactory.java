@@ -1,7 +1,7 @@
-package io.github.jacobwilki01.test.material;
+package io.github.jacobwilki01.devtechnica.core.material;
 
-import io.github.jacobwilki01.test.ModConstants;
-import io.github.jacobwilki01.test.tab.CreativeTabFactory;
+import io.github.jacobwilki01.devtechnica.core.ModConstants;
+import io.github.jacobwilki01.devtechnica.core.tab.CreativeTabFactory;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;

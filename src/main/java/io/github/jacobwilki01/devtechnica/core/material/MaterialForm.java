@@ -1,9 +1,9 @@
-package io.github.jacobwilki01.test.material;
+package io.github.jacobwilki01.devtechnica.core.material;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.github.jacobwilki01.test.ModConstants;
+import io.github.jacobwilki01.devtechnica.core.ModConstants;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;

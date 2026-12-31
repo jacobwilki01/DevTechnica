@@ -4,8 +4,8 @@
   "forms": ["ingot", "dust", "plate", "gear", "rod", "nugget"],
   "composition": {
     "components": [
-      { "material": "cjwilktest:copper", "count": 3 },
-      { "material": "cjwilktest:tin", "count": 1 }
+      { "material": "devtechnica:copper", "count": 3 },
+      { "material": "devtechnica:tin", "count": 1 }
     ]
   }
 }

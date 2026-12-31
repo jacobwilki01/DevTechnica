@@ -1,12 +1,13 @@
-package io.github.jacobwilki01.test.material;
+package io.github.jacobwilki01.devtechnica.core.material;
 
+import io.github.jacobwilki01.devtechnica.core.ModConstants;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
 public class MaterialConfig {
     public static final String BUILT_IN = "built-in";
-    public static final String DEFAULT_SOURCE = "cjwilktest";
+    public static final String DEFAULT_SOURCE = ModConstants.MOD_ID;
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> SOURCES;

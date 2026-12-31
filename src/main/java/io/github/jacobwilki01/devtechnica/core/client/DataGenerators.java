@@ -1,6 +1,6 @@
-package io.github.jacobwilki01.test.client;
+package io.github.jacobwilki01.devtechnica.core.client;
 
-import io.github.jacobwilki01.test.ModConstants;
+import io.github.jacobwilki01.devtechnica.core.ModConstants;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

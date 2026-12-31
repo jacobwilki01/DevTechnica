@@ -1,9 +1,9 @@
-package io.github.jacobwilki01.test.material;
+package io.github.jacobwilki01.devtechnica.core.material;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import io.github.jacobwilki01.test.ModConstants;
+import io.github.jacobwilki01.devtechnica.core.ModConstants;
 import net.minecraft.SharedConstants;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -52,7 +52,7 @@ public class MaterialPack extends EmptyPackResources {
         Map<Identifier, JsonElement> files = type == PackType.CLIENT_RESOURCES
                 ? assets() : data();
 
-        Component title = Component.literal("Test Mod: Generated Materials");
+        Component title = Component.literal("DevTechnica: Generated Materials");
         PackLocationInfo location = new PackLocationInfo(ModConstants.MOD_ID + "_materials", title,
                 PackSource.BUILT_IN, Optional.empty());
         PackMetadataSection metadata = new PackMetadataSection(title,

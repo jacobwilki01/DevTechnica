@@ -115,6 +115,15 @@ Entry format:
 - Open questions:
 ```
 
+### Rename to DevTechnica
+- Updated: 2026-12-31, Minecraft 26.4.1 / NeoForge 26.4.1.7-beta
+- Status: decided, steps given, not done yet
+- Question: What has to change to rename the mod and its package?
+- Findings: `mod_id` in `gradle.properties` must match the `@Mod` constant, here `ModConstants.MOD_ID`. `neoforge.mods.toml` and the jar name take their values from `gradle.properties`. The ID is also in the `assets/cjwilktest` folder, `bronze.json`, `MaterialConfig.DEFAULT_SOURCE`, and `run/config`.
+- Conclusion: Owner's decision: the name is DevTechnica and the base package is `io.github.jacobwilkus.devtechnica.core`. Recommendation: mod ID `devtechnica`, main class `DevTechnica`, Maven group `io.github.jacobwilkus.devtechnica`. Existing worlds lose the old items, so rename before making worlds that matter.
+- Code: once this is done, replace `cjwilktest` and the old package names in the notes below.
+- Open questions: none
+
 ### Material system (JSON materials, parts, composition, process rules)
 - Updated: 2026-12-30, Minecraft 26.4.1 / NeoForge 26.4.1.7-beta
 - Status: exploring (design proposed, owner has not approved it)

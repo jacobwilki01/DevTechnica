@@ -1,7 +1,7 @@
-package io.github.jacobwilki01.test;
+package io.github.jacobwilki01.devtechnica.core;
 
-import io.github.jacobwilki01.test.material.MaterialFactory;
-import io.github.jacobwilki01.test.tab.CreativeTabFactory;
+import io.github.jacobwilki01.devtechnica.core.material.MaterialFactory;
+import io.github.jacobwilki01.devtechnica.core.tab.CreativeTabFactory;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -11,10 +11,10 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 
 @Mod(ModConstants.MOD_ID)
-public class TestMod {
+public class CoreMod {
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public TestMod(IEventBus modEventBus, ModContainer modContainer) {
+    public CoreMod(IEventBus modEventBus, ModContainer modContainer) {
         // Build materials first.
         MaterialFactory.init(modEventBus, modContainer);
 
